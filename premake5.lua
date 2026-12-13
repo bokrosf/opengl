@@ -9,6 +9,7 @@ project "learn"
   objdir "build/%{cfg.buildcfg}/obj"
 
   files {
+    "deps/src/*.c",
     "src/**.cpp"
   }
 
