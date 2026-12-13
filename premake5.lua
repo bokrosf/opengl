@@ -26,7 +26,8 @@ project "learn"
   }
 
   postbuildcommands {
-    "{LINKDIR} build/%{cfg.buildcfg}/bin/lib ../../../deps/lib"
+    "{DELETE} build/%{cfg.buildcfg}/bin/lib",
+    "{LINKDIR} build/%{cfg.buildcfg}/bin/lib ../../../deps/lib "
   }
 
   filter { "system:linux", "action:gmake" }
