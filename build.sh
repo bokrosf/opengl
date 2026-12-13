@@ -1,3 +1,10 @@
 #!/bin/sh
 
-g++ src/*.cpp -o build/debug/learn
+g++ \
+    -Wl,-rpath,deps \
+    -I deps/include \
+    -L deps \
+    -l glfw \
+    -o build/debug/learn \
+    deps/src/glad.c \
+    src/*.cpp
