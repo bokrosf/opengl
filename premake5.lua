@@ -1,21 +1,36 @@
 workspace "learn"
 
-configurations { "Debug", "Release" }
+configurations { "debug", "release" }
 
 project "learn"
   kind "ConsoleApp"
   language "C++"
+  targetdir "build/%{cfg.buildcfg}/bin"
+  objdir "build/%{cfg.buildcfg}/obj"
 
   files {
     "src/**.cpp"
   }
 
-  filter "configurations:Debug"
-    targetdir "build/debug/bin"
-    objdir "build/obj/debug"
+  includedirs {
+    "deps/include"
+  }
+
+  libdirs {
+    "deps/lib"
+  }
+
+  links {
+    "glfw"
+  }
+
+  postbuildcommands {
+    "{LINKDIR} build/%{cfg.buildcfg}/bin/lib ../../../deps/lib"
+  }
+
+  filter { "system:linux", "action:gmake" }
+    linkoptions { "-Wl,-rpath,lib" }
+
+  filter "configurations:debug"
     defines { "DEBUG" }
     symbols "On"
-
-  filter "configurations:Release"
-    targetdir "build/release/bin"
-    objdir "build/obj/release"
