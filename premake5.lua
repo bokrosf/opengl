@@ -14,7 +14,8 @@ project "learn"
   }
 
   includedirs {
-    "deps/include"
+    "deps/include",
+    "src"
   }
 
   libdirs {
