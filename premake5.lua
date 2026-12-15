@@ -26,9 +26,11 @@ project "learn"
     "glfw"
   }
 
-  postbuildcommands {
+  prebuildcommands {
     "{DELETE} build/%{cfg.buildcfg}/bin/lib",
-    "{LINKDIR} build/%{cfg.buildcfg}/bin/lib ../../../deps/lib "
+    "{LINKDIR} build/%{cfg.buildcfg}/bin/lib ../../../deps/lib",
+    "{DELETE} build/%{cfg.buildcfg}/bin/asset",
+    "{LINKDIR} build/%{cfg.buildcfg}/bin/asset ../../../asset"
   }
 
   filter { "system:linux", "action:gmake" }
