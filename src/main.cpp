@@ -1,4 +1,5 @@
 #include <iostream>
+#include <cmath>
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
 #include <asset.h>
@@ -116,6 +117,12 @@ int main(int argc, char *args[])
 
         glBindVertexArray(vao);
         glUseProgram(shader_program);
+
+        float time = glfwGetTime();
+        float green = (std::sin(time) / 2.0f) + 0.5f;
+        GLint color_location = glGetUniformLocation(shader_program, "color");
+        glUniform4f(color_location, 0.0f, green, 0.0f, 1.0f);
+
         glDrawArrays(GL_TRIANGLES, 0, 3);
         glBindVertexArray(0);
 
