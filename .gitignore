@@ -1,5 +1,7 @@
+asset/textures
 build
 deps
 *.make
 Makefile
 .vscode
+
