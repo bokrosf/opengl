@@ -89,13 +89,13 @@ int main(int argc, char *args[])
     glBindVertexArray(0);
     glBindBuffer(GL_ARRAY_BUFFER, 0);
 
-    std::string shader_source = asset::load_shader_source("asset/shader/triangle.vert");
+    std::string shader_source = asset::load_shader_source("asset/shader/default.vert");
     const char *raw_source = shader_source.c_str();
     GLuint vertex_shader = glCreateShader(GL_VERTEX_SHADER);
     glShaderSource(vertex_shader, 1, &raw_source, nullptr);
     glCompileShader(vertex_shader);
 
-    shader_source = asset::load_shader_source("asset/shader/triangle.frag");
+    shader_source = asset::load_shader_source("asset/shader/default.frag");
     raw_source = shader_source.c_str();
     GLuint fragment_shader = glCreateShader(GL_FRAGMENT_SHADER);
     glShaderSource(fragment_shader, 1, &raw_source, nullptr);
