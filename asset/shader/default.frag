@@ -1,7 +1,10 @@
 #version 430 core
 
-in vec3 color;
-in vec2 texture_coord;
+in VertexShader
+{
+    vec3 color;
+    vec2 texture_coord;
+};
 
 uniform sampler2D tex_sampler;
 
