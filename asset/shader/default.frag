@@ -12,5 +12,5 @@ out vec4 fragment_color;
 
 void main()
 {
-    fragment_color = texture(tex_sampler, texture_coord);
+    fragment_color = texture(tex_sampler, texture_coord) * vec4(color, 1.0);
 }
