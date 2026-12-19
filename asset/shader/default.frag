@@ -6,11 +6,15 @@ in VertexShader
     vec2 texture_coord;
 };
 
-uniform sampler2D tex_sampler;
+uniform sampler2D texture1;
+uniform sampler2D texture2;
 
 out vec4 fragment_color;
 
 void main()
 {
-    fragment_color = texture(tex_sampler, texture_coord) * vec4(color, 1.0);
+    fragment_color = mix(
+        texture(texture1, texture_coord),
+        texture(texture2, texture_coord),
+        0.2);
 }

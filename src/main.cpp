@@ -126,7 +126,13 @@ int main(int argc, char *args[])
     glDeleteShader(vertex_shader);
     glDeleteShader(fragment_shader);
 
-    GLuint texture = asset::load_texture("asset/textures/container.jpg");
+    GLuint texture1 = asset::load_texture("asset/textures/container.jpg");
+    GLuint texture2 = asset::load_texture("asset/textures/awesomeface.png");
+
+    glUseProgram(shader_program);
+    glUniform1i(glGetUniformLocation(shader_program, "texture1"), 0);
+    glUniform1i(glGetUniformLocation(shader_program, "texture2"), 1);
+    glUseProgram(0);
 
     while (!glfwWindowShouldClose(window))
     {
@@ -136,10 +142,14 @@ int main(int argc, char *args[])
         glClear(GL_COLOR_BUFFER_BIT);
 
         glBindVertexArray(vao);
-        glBindTexture(GL_TEXTURE_2D, texture);
+        glActiveTexture(GL_TEXTURE0);
+        glBindTexture(GL_TEXTURE_2D, texture1);
+        glActiveTexture(GL_TEXTURE1);
+        glBindTexture(GL_TEXTURE_2D, texture2);
         glUseProgram(shader_program);
         glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, nullptr);
         glBindVertexArray(0);
+        glUseProgram(0);
 
         glfwSwapBuffers(window);
     }
